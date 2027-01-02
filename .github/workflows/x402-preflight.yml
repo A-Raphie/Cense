@@ -1,0 +1,28 @@
+name: x402-preflight
+
+on:
+  push:
+    paths:
+      - "public/.well-known/agent.json"
+      - "app/api/**"
+      - ".github/workflows/x402-preflight.yml"
+  pull_request:
+    paths:
+      - "public/.well-known/agent.json"
+      - "app/api/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live Celo x402 endpoint & ERC-8004 agent card
+        uses: boowenchen/sidecoo-celo-verify402@v1
+        with:
+          urls: https://cense-lake.vercel.app/api/v1/check
+          agent-cards: https://cense-lake.vercel.app/.well-known/agent.json
+          network: eip155:42220
+          fail-on: BLOCK

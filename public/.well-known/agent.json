@@ -1,11 +1,28 @@
 {
-  "type": "https://eips.ethereum.org/EIPS/eip-8004#agent.json-v1",
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Cense",
   "description": "Sense, priced in cents. A verification agent on Celo mainnet: pay $0.001 of USDC over x402, get a sourced fact-check verdict.",
-  "image": "https://trycense.com/icon.png",
-  "endpoints": {
-    "x402": "https://trycense.com/api/v1/check"
-  },
+  "image": "https://cense-lake.vercel.app/icon.png",
+  "active": true,
   "x402Support": true,
-  "registrations": []
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://cense-lake.vercel.app/"
+    },
+    {
+      "name": "x402",
+      "endpoint": "https://cense-lake.vercel.app/api/v1/check",
+      "version": "2"
+    }
+  ],
+  "endpoints": {
+    "x402": "https://cense-lake.vercel.app/api/v1/check"
+  },
+  "registrations": [
+    {
+      "agentId": 9853,
+      "agentRegistry": "eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ]
 }
